@@ -1,0 +1,142 @@
+---
+import '../styles/global.css';
+import portrait from '../assets/alina.jpg';
+import { getImage } from 'astro:assets';
+import { projects } from '../data/projects';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  schema?: Record<string, unknown>;
+  showLoader?: boolean;
+  theme?: '1' | '2' | '3' | '4';
+  noindex?: boolean;
+}
+const { title, description, image, schema, showLoader = false, theme, noindex = false } = Astro.props;
+const canonical = new URL(noindex ? '/' : Astro.url.pathname, Astro.site);
+const og = await getImage({ src: image ?? portrait, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+const upwork = 'https://www.upwork.com/freelancers/~01134f35dbee35cf94';
+const loaderImgs = showLoader ? await Promise.all(projects.slice(0, 12).map((p) => getImage({ src: p.cover, width: 420, format: 'webp' }))) : [];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" data-theme={theme ?? '1'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline define:vars={{ pageTheme: theme ?? null }}>
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        if (pageTheme) sessionStorage.setItem('theme', pageTheme);
+        h.dataset.theme = pageTheme || sessionStorage.getItem('theme') || '1';
+        if (sessionStorage.getItem('seen')) h.classList.add('loaded');
+        if (sessionStorage.getItem('pt')) h.classList.add('is-entering');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    {showLoader && (
+      <div class="loader" aria-hidden="true">
+        <div class="loader__cols"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="loader__ui">
+          <div class="loader__row s"><span>Alina F.</span><span>Portfolio</span></div>
+          <div class="loader__box">{loaderImgs.map((im) => <img src={im.src} alt="" decoding="async" />)}</div>
+          <div class="loader__row s"><span>Wix / Shopify / WordPress</span><span>Payments &amp; integrations</span></div>
+          <div class="loader__bar"></div>
+        </div>
+      </div>
+    )}
+    <div class="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <header class="hd g s">
+      <a href="/" class="hd__name" data-scramble>Alina F.</a>
+      <span class="hd__role">Web designer for Wix, Shopify &amp; WordPress</span>
+      <nav class="hd__nav" aria-label="Primary">
+        <a href="/#work" data-scramble>Work</a>
+        <a href="/#services" data-scramble>Services</a>
+        <a href="/#reviews" data-scramble>Reviews</a>
+        <a href="/#contact" data-scramble>Contact</a>
+      </nav>
+      <a class="hd__cta" href={upwork} target="_blank" rel="noopener">Hire me ↗</a>
+      <button class="hd__menu s" aria-expanded="false">Menu</button>
+    </header>
+
+    <div class="menu wide" aria-hidden="true">
+      <div>
+        <a class="big" href="/#work">Work</a>
+        <a class="big" href="/#index">Projects</a>
+        <a class="big" href="/#services">Services</a>
+        <a class="big" href="/#contact">Contact</a>
+      </div>
+      <a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener" style="font-stretch:100%">Hire me on Upwork ↗</a>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="ft">
+      <div class="g ft__top">
+        <div class="ft__intro">
+          <span class="s ft__label">Start a project</span>
+          <p class="ft__lead">Got a Wix, Shopify or WordPress website that should be working harder? Send me the link.</p>
+          <div class="ft__btns">
+            <a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener">Hire me on Upwork ↗</a>
+            <a class="btn-o" href="/#work">See the work</a>
+          </div>
+        </div>
+        <div class="ft__col">
+          <span class="s ft__label">Menu</span>
+          <a href="/#work"><span class="u">Selected work</span></a>
+          <a href="/#index"><span class="u">All projects</span></a>
+          <a href="/#services"><span class="u">Services</span></a>
+          <a href="/#reviews"><span class="u">Reviews</span></a>
+        </div>
+        <div class="ft__col">
+          <span class="s ft__label">Services</span>
+          <span>Wix &amp; Wix Studio</span>
+          <span>Shopify stores</span>
+          <span>WordPress &amp; WooCommerce</span>
+          <span>Payments &amp; integrations</span>
+          <span>Wix SEO</span>
+        </div>
+        <div class="ft__col">
+          <span class="s ft__label">Upwork</span>
+          <span class="ft__stat"><b>100%</b> Job Success</span>
+          <span class="ft__stat"><b>5.0</b> Client rating</span>
+          <span class="ft__stat"><b>Top</b> Rated</span>
+          <a href={upwork} target="_blank" rel="noopener"><span class="u">View profile ↗</span></a>
+        </div>
+      </div>
+      <div class="ft__mark" aria-hidden="true"><span class="fit wide" data-fit data-mark>Alina F.</span></div>
+      <div class="g ft__bot s">
+        <span class="ft__copy">© {year} Alina F. All rights reserved.</span>
+        <span class="ft__mid">Agency: Corehives</span>
+        <button class="ft__top-btn" data-top>Back to top ↑</button>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

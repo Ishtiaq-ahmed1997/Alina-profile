@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image, Picture } from 'astro:assets';
+import portrait from '../assets/alina.jpg';
+import { projects, featured, platforms } from '../data/projects';
+
+interface Props { theme?: '1' | '2' | '3' | '4'; noindex?: boolean }
+const { theme, noindex = false } = Astro.props;
+
+const upwork = 'https://www.upwork.com/freelancers/~01134f35dbee35cf94';
+const variants = ['v0', 'v1', 'v2', 'v3', 'v4', 'v1', 'v2'];
+
+const services = [
+  {
+    t: 'Wix', d: 'New sites in Wix Editor or Wix Studio, redesigns, and fixes for sites that lose people on a phone or at the booking step.',
+    l: [['Design & redesign', 'Editor / Studio'], ['Mobile layout fixes', 'Forms, links'], ['Wix Bookings', 'Calendly'], ['Wix Stores', 'Checkout'], ['Wix SEO', 'Meta, alt text']],
+  },
+  {
+    t: 'Shopify', d: 'Store setup, theme customisation, product and collection pages, checkout settings and speed work.',
+    l: [['Store setup', 'Theme design'], ['Product pages', 'Collections'], ['Checkout settings', 'Markets'], ['Klaviyo email', 'Setup'], ['Store fixes', 'Speed']],
+  },
+  {
+    t: 'WordPress', d: 'Elementor design and redesign, custom theme and plugin work, WooCommerce stores and the fixes old sites need.',
+    l: [['Elementor builds', 'Custom theme'], ['WooCommerce', 'Store setup'], ['Payment gateways', 'Checkout'], ['On page SEO', 'Speed'], ['Maintenance', 'Ongoing']],
+  },
+  {
+    t: 'Integrations', d: 'The parts behind the page: taking payments, booking appointments and connecting the tools a business already uses.',
+    l: [['Stripe, SumUp', 'Payments'], ['Booking + payment', 'Calendly'], ['Email marketing', 'Klaviyo'], ['Analytics, pixels', 'GA4'], ['Figma to live site', 'UI/UX']],
+  },
+];
+
+const tools = ['Stripe', 'SumUp', 'PayPal', 'Shopify Payments', 'WooCommerce', 'Calendly', 'Wix Bookings', 'Klaviyo', 'Mailchimp', 'Google Analytics', 'Search Console', 'Meta Pixel', 'WhatsApp', 'Trustpilot', 'Elementor', 'Figma'];
+
+const reviews = [
+  { q: 'Perfect to work with, fast, very clear. Perfect solution on every request.', who: 'Booking and payment page with Calendly & SumUp', where: 'Health & wellness' },
+  { q: 'Alina is an expert and she’s excellent! Communication and delivery time were perfect. I would definitely work with her again.', who: 'Online store adjustments', where: 'Shopify' },
+  { q: 'Alina completed our website SEO project professionally and with great attention to detail. She was responsive and communicated clearly.', who: 'Wix SEO & AI search visibility', where: 'Medi Vit' },
+  { q: 'Very quick and dependable.', who: 'Wix website fix', where: 'Wix' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', name: 'Alina F.', jobTitle: 'Wix, Shopify & WordPress Website Designer', sameAs: [upwork],
+      knowsAbout: ['Wix', 'Wix Studio', 'Shopify', 'WordPress', 'WooCommerce', 'Elementor', 'Payment integration', 'Stripe', 'SEO', 'Figma'],
+    },
+    {
+      '@type': 'ProfessionalService', name: 'Alina F. Web Design & Development', areaServed: 'Worldwide', url: 'https://alina-portfolio.netlify.app/',
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '5' },
+    },
+  ],
+};
+---
+<Base
+  title="Alina F. | Wix, Shopify & WordPress Website Designer | Payments & Integrations"
+  description="Top Rated Wix, Shopify and WordPress designer. Website design, redesigns, booking and payment pages, Stripe, SumUp and third party integrations. 100% Job Success on Upwork."
+  schema={schema}
+  showLoader
+  theme={theme}
+  noindex={noindex}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero__name"><span class="sr-only">Alina F., Wix, Shopify and WordPress website designer</span><span class="fit wide" data-fit data-intro aria-hidden="true">Alina <span class="c-blue">F.</span></span></h1>
+    <div class="g hero__body">
+      <figure class="hero__img" data-img>
+        <Image src={portrait} alt="Alina F., web designer" widths={[320, 640]} sizes="(max-width:900px) 50vw, 25vw" loading="eager" fetchpriority="high" format="webp" />
+      </figure>
+      <div class="hero__intro">
+        <p data-lines>
+          I design, redesign and fix websites on <b>Wix</b>, <b>Shopify</b> and <b>WordPress</b>, then connect the bookings, payments and tools behind them.
+          The goal is more bookings, sales and enquiries. Not just a site that looks good.
+        </p>
+        <div class="hero__btns" data-facts>
+          <a class="btn-p" href={upwork} target="_blank" rel="noopener">Hire me on Upwork ↗</a>
+          <a class="btn-o" href="#work">View projects ↓</a>
+        </div>
+      </div>
+      <div class="facts s" data-facts>
+        <div><span>Status</span><span><i class="dot"></i>Available now</span></div>
+        <div><span>Upwork</span><span>Top Rated</span></div>
+        <div><span>Job success</span><span>100%</span></div>
+        <div><span>Rating</span><span>★ 5.0</span></div>
+        <div><span>Hours worked</span><span>316+</span></div>
+        <div><span>Replies</span><span>Within a few hours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="g sh">
+      <span class="s sh__n">Portfolio</span>
+      <h2 class="sh__t wide" id="work-h" data-chars>Selected work</h2>
+      <p class="s sh__a muted">Shopify stores, Wix sites and WordPress builds. Every project links to the live website.</p>
+    </div>
+    <div class="rule sh-rule" data-rule></div>
+
+    {featured.map((p, i) => (
+      <article class={`proj ${variants[i]}`}>
+        <div class="g proj__meta s">
+          <a href={`/work/${p.slug}/`}><span class="u">{p.name}</span></a>
+          <span>{p.industry}</span>
+          <span class="tag">{p.platform}</span>
+          <a href={`/work/${p.slug}/`}><span class="u">Case study →</span></a>
+        </div>
+        <div class="rule sh-rule" data-rule></div>
+        <div class="g proj__row">
+          <a href={`/work/${p.slug}/`} class="proj__media" style={`background:${p.tone}`} data-img aria-label={`${p.name} case study`}>
+            <Picture src={p.cover} alt={`${p.name}, ${p.industry} website on ${p.platform}`} widths={[640, 1000, 1600, 2000]} sizes={i === 0 ? '100vw' : '(max-width:900px) 100vw, 60vw'} formats={['avif', 'webp']} loading={i === 0 ? 'eager' : 'lazy'} data-par />
+          </a>
+          {variants[i] === 'v4' && p.detail && (
+            <a href={`/work/${p.slug}/`} class="proj__media" style={`background:${p.tone}`} data-img tabindex="-1" aria-hidden="true">
+              <Picture src={p.detail} alt="" widths={[640, 1000]} sizes="50vw" formats={['avif', 'webp']} loading="lazy" data-par />
+            </a>
+          )}
+          <div class="proj__txt">
+            <p data-up>{p.summary}</p>
+            <p class="s proj__stack" data-up>{p.stack.slice(0, 3).join(' / ')}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- INDEX -->
+  <section class="sec tint tint--a" id="index" aria-labelledby="ix-h">
+    <div class="g sh">
+      <span class="s sh__n">All projects</span>
+      <h2 class="sh__t wide" id="ix-h" data-chars>Project index</h2>
+      <p class="s sh__a muted">Every live website in this portfolio. Pick a platform to filter the list.</p>
+    </div>
+    <div class="g filters s" role="group" aria-label="Filter by platform">
+      <div>
+        <button class="on" data-f="all" aria-pressed="true">All</button>
+        {platforms.map((pl) => <button data-f={pl} aria-pressed="false">{pl}</button>)}
+      </div>
+    </div>
+    <ul class="ix">
+      {projects.map((p) => (
+        <li data-p={p.platform}>
+          <a href={`/work/${p.slug}/`}>
+            <span class="nm"><i class="sw" style={`background:${p.tone}`}></i>{p.name}</span>
+            <span class="in s">{p.industry}</span>
+            <span class="pl s">{p.platform}</span>
+            <span class="lc s">{p.location.split(/[,·]/)[0]}</span>
+            <span class="ar s">View ↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec tint tint--b" id="services" aria-labelledby="sv-h">
+    <div class="g sh">
+      <span class="s sh__n">What I do</span>
+      <h2 class="sh__t wide" id="sv-h" data-chars>Services</h2>
+      <p class="s sh__a muted">Hourly or fixed price with the scope agreed first. Everything is built in a draft so you review desktop and mobile before launch.</p>
+    </div>
+    <div class="rule sh-rule" data-rule></div>
+    <div class="g svc">
+      {services.map((s, i) => (
+        <div class="svc__col" data-svc>
+          <i class={`svc__mark m${i}`}></i>
+          <h3 class="wide">{s.t}</h3>
+          <p>{s.d}</p>
+          <ul class="s">{s.l.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- TOOLS / FLOW -->
+  <section class="sec" aria-labelledby="tl-h">
+    <div class="g sh">
+      <span class="s sh__n">Tools</span>
+      <h2 class="sh__t wide" id="tl-h" data-chars>Integrations</h2>
+      <p class="s sh__a muted">Payments, bookings, email, analytics and chat. Set up, tested end to end and documented.</p>
+    </div>
+    <div class="rule sh-rule" data-rule></div>
+    <div class="g tools">
+      <p data-words>
+        {tools.map((t, i) => (<><span class="w">{t}</span>{i < tools.length - 1 && <span class="sl"> / </span>}</>))}
+      </p>
+    </div>
+    <div class="g flow" data-flow>
+      <div class="flow__s"><b>Land</b><h3>Visitor arrives</h3><p class="muted">A fast, mobile first page with one clear action.</p></div>
+      <div class="flow__s"><b>Book</b><h3>Books or adds to cart</h3><p class="muted">Calendly, Wix Bookings or a product page.</p></div>
+      <div class="flow__s"><b>Pay</b><h3>Pays securely</h3><p class="muted">Stripe, SumUp, PayPal or Shopify Payments.</p></div>
+      <div class="flow__s"><b>Done</b><h3>Gets confirmed</h3><p class="muted">Receipts, emails and your notifications, all automated.</p></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec tint tint--c" id="reviews" aria-labelledby="rv-h">
+    <div class="g sh">
+      <span class="s sh__n">Reviews</span>
+      <h2 class="sh__t wide" id="rv-h" data-chars>Clients said</h2>
+      <p class="s sh__a muted">From completed Upwork contracts, with a 5.0 average across every review.</p>
+    </div>
+    <div class="g rv">
+      {reviews.map((r) => (
+        <figure data-up>
+          <span class="stars s">★★★★★</span>
+          <blockquote>“{r.q}”</blockquote>
+          <figcaption class="s muted"><span>{r.who}</span><span>{r.where}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="ct" id="contact" aria-labelledby="ct-h">
+    <div class="g s"><span style="grid-column:1/7">Contact</span><span style="grid-column:7/13;text-align:right">Replies within a few hours</span></div>
+    <div class="rule sh-rule" style="margin-top:10px" data-rule></div>
+    <h2 class="sr-only" id="ct-h">Hire Alina on Upwork</h2>
+    <a class="ct__big" href={upwork} target="_blank" rel="noopener">
+      <span class="fit wide" data-fit data-chars-fit>Hire me <span class="ar">→</span></span>
+    </a>
+    <div class="g ct__row">
+      <p>Planning a Wix redesign, need a site fixed on Wix, WordPress or Shopify, or want a booking or payment page? Send your site link and what you need.</p>
+      <div class="ct__btn"><a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a></div>
+    </div>
+  </section>
+
+  {noindex && (
+    <nav class="themes s" aria-label="Colour themes">
+      <span>Colour</span>
+      <a href="/v1/" class={theme === '1' ? 'on' : ''}>1</a>
+      <a href="/v2/" class={theme === '2' ? 'on' : ''}>2</a>
+      <a href="/v3/" class={theme === '3' ? 'on' : ''}>3</a>
+      <a href="/v4/" class={theme === '4' ? 'on' : ''}>4</a>
+    </nav>
+  )}
+</Base>
