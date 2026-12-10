@@ -34,7 +34,10 @@ function fit() {
     el.style.fontSize = '100px';
     el.style.display = 'inline-block';
     const w = el.getBoundingClientRect().width;
-    el.style.fontSize = (100 * avail) / w * 0.995 + 'px';
+    let size = (100 * avail) / w * 0.995;
+    const maxVh = parseFloat(el.dataset.fitVh || '0');
+    if (maxVh && innerWidth > 900) size = Math.min(size, (innerHeight * maxVh) / 100 / 0.8);
+    el.style.fontSize = size + 'px';
     el.style.display = 'block';
   });
 }
