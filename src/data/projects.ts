@@ -28,7 +28,7 @@ const p = (o: Omit<Project, 'cover' | 'detail'> & { image: string; second?: bool
   detail: o.second === false ? undefined : img(`${o.image}-2`),
 });
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   p({
     slug: 'pashmire', image: 'pashmire', name: 'Pashmire', url: 'https://pashmire.com',
     platform: 'Shopify', industry: 'Luxury Fashion', location: 'Pakistan', featured: true, tone: '#B88A6A',
@@ -274,5 +274,23 @@ export const projects: Project[] = [
   }),
 ];
 
+// Display order: Wix first, then Shopify, then WordPress, then the rest.
+const ORDER = [
+  'sonja-van-duelmen', 'artza-co', 'rutherglen-yoga-massage', 'the-grilled-cheese-factory', 'robert-larkin', 'the-bruin-group',
+  'pashmire', 'florica', 'kinn-studio', 'eden-garden-jewelry', 'nordiska-tunnan', 'the-innocent-hound',
+  'monarch-custom-homes', 'soft-touch-mastectomy', 'rizkallah-countertops', 'mars-campers',
+  'katarina-grey', 'emma-rose-photography', 'angel-oak-smokehouse',
+];
+const FEATURED = new Set([
+  'sonja-van-duelmen', 'artza-co', 'rutherglen-yoga-massage',
+  'pashmire', 'florica', 'kinn-studio',
+  'monarch-custom-homes', 'soft-touch-mastectomy',
+]);
+const rank = (slug: string) => { const i = ORDER.indexOf(slug); return i === -1 ? 999 : i; };
+
+export const projects: Project[] = [...allProjects]
+  .sort((a, b) => rank(a.slug) - rank(b.slug))
+  .map((p) => ({ ...p, featured: FEATURED.has(p.slug) }));
+
 export const featured = projects.filter((x) => x.featured);
-export const platforms: Platform[] = ['Shopify', 'Wix', 'WordPress', 'Squarespace', 'Webflow'];
+export const platforms: Platform[] = ['Wix', 'Shopify', 'WordPress', 'Squarespace', 'Webflow'];
