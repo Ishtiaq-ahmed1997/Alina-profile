@@ -20,6 +20,7 @@ export const GET: APIRoute = () => {
     `- Pricing model: hourly or fixed price, scope agreed before work starts, fixed price projects include two revision rounds`,
     `- Certifications: ${person.certifications.join('; ')}`,
     `- Hire: ${person.upwork}`,
+    `- Email: ${person.email}`,
     '',
     '## Services',
     ...services.map((s) => `- [${s.name}](${u(`/services/${s.slug}/`)}): ${s.lead}`),

@@ -304,7 +304,7 @@ export const serviceForPlatform: Record<Platform, string> = {
 
 export const homeFaqs: Faq[] = [
   { q: 'What does Alina F. do?', a: 'Alina F. designs, redesigns and fixes Wix, Shopify and WordPress websites, and integrates payment gateways, booking tools and third party apps such as Stripe, SumUp, Calendly and Klaviyo.' },
-  { q: 'How do I hire Alina for a website project?', a: 'Send a message on Upwork with your website link and what you need. You get a reply within a few hours, a recommendation on what to change first, and a fixed price or hourly plan before any work starts.' },
+  { q: 'How do I hire Alina for a website project?', a: 'Send a message on Upwork, or email alinafatima1504@gmail.com, with your website link and what you need. You get a reply within a few hours, a recommendation on what to change first, and a fixed price or hourly plan before any work starts.' },
   { q: 'Which platforms do you work with?', a: 'Wix and Wix Studio, Shopify, WordPress with Elementor and WooCommerce. I have also delivered websites on Squarespace and Webflow.' },
   { q: 'Can you integrate payments and bookings into my website?', a: 'Yes. I set up Stripe, SumUp, PayPal, Wix Payments, Shopify Payments and WooCommerce gateways, and build booking and payment pages with Wix Bookings or Calendly.' },
   { q: 'Do you charge hourly or a fixed price?', a: 'Both are available. The scope is agreed before I start, and fixed price projects include two revision rounds.' },

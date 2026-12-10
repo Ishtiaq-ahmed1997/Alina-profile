@@ -106,7 +106,10 @@ const year = new Date().getFullYear();
         <a class="big" href="/services/">Services</a>
         <a class="big" href="/#contact">Contact</a>
       </div>
-      <a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener" style="font-stretch:100%">Hire me on Upwork ↗</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;font-stretch:100%">
+        <a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener">Hire me on Upwork ↗</a>
+        <a class="btn-o" href={`mailto:${person.email}`} style="color:#fff">{person.email}</a>
+      </div>
     </div>
 
     <main id="main"><slot /></main>
@@ -139,6 +142,8 @@ const year = new Date().getFullYear();
           <span class="ft__stat"><b>5.0</b> Client rating</span>
           <span class="ft__stat"><b>Top</b> Rated</span>
           <a href={upwork} target="_blank" rel="noopener"><span class="u">View profile ↗</span></a>
+          <span class="s ft__label ft__label--gap">Email</span>
+          <a href={`mailto:${person.email}`}><span class="u">{person.email}</span></a>
         </div>
       </div>
       <div class="ft__mark" aria-hidden="true"><span class="fit wide" data-fit data-mark>Alina F.</span></div>

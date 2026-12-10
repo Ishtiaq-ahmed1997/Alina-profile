@@ -7,6 +7,7 @@ export const person = {
   role: 'Wix, Shopify and WordPress Website Designer',
   shortRole: 'Wix Expert and Shopify, WordPress Designer',
   upwork: 'https://www.upwork.com/freelancers/~01134f35dbee35cf94',
+  email: 'alinafatima1504@gmail.com',
   rating: '5.0',
   reviewCount: 5,
   jobSuccess: '100%',

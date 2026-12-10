@@ -733,3 +733,17 @@ body { font-size: 16.5px; }
 /* v0 was full width: keep it a little narrower so the full image fits on screen */
 .v0 .proj__media { grid-column: 2 / 12; }
 @media (max-width: 900px) { .v0 .proj__media { grid-column: 1 / 13; } }
+
+/* ---------- email contact ---------- */
+.ctx__mail { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; border: 1px dashed color-mix(in srgb, var(--pri) 45%, transparent); padding: 12px 14px; }
+.ctx__mail > span.s { grid-column: 1 / 3; color: var(--pri); }
+.ctx__copy { grid-column: 2; justify-self: end; }
+.ctx__mail a { font-size: 17px; font-weight: 650; word-break: break-all; }
+.ctx__mail a:hover { color: var(--pri); text-decoration: underline; text-underline-offset: 3px; }
+.ctx__copy { border: 1px solid var(--line); padding: 6px 10px 5px; transition: background 0.3s, color 0.3s; }
+.ctx__copy:hover { background: var(--pri); color: #fff; border-color: var(--pri); }
+.ft__label--gap { margin: 14px 0 6px; }
+.ft__col a .u { word-break: break-all; }
+.svp__cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.svp__cta .btn-o { color: #fff; }
+.svp__cta .btn-o:hover { background: #fff; color: var(--pri); border-color: #fff; }

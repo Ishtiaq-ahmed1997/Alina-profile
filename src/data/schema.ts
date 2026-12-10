@@ -14,6 +14,7 @@ export const personNode = (image?: string) => ({
   description: entitySentence,
   url: abs('/'),
   ...(image ? { image } : {}),
+  email: `mailto:${person.email}`,
   sameAs: [person.upwork],
   knowsAbout: person.knowsAbout,
   hasCredential: person.certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
@@ -39,6 +40,8 @@ export const businessNode = (services: Service[]) => ({
   image: abs('/brand/logo-light.png'),
   areaServed: 'Worldwide',
   knowsLanguage: 'en',
+  email: person.email,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: person.email, url: person.upwork, availableLanguage: 'English' },
   sameAs: [person.upwork],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

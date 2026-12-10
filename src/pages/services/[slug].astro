@@ -98,8 +98,11 @@ const graph = [
     <section class="svp__cta">
       <div class="g">
         <p class="svp__cta-t wide">Start your {s.name} project</p>
-        <p class="svp__cta-p">Send your website link and what you need on Upwork. You will get a reply within a few hours and a clear plan before any work starts.</p>
-        <a class="btn-p btn-p--light" href={person.upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a>
+        <p class="svp__cta-p">Send your website link and what you need on Upwork or by email. You will get a reply within a few hours and a clear plan before any work starts.</p>
+        <div class="svp__cta-btns">
+          <a class="btn-p btn-p--light" href={person.upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a>
+          <a class="btn-o" href={`mailto:${person.email}?subject=${encodeURIComponent(s.name + ' enquiry')}`}>Email {person.email}</a>
+        </div>
       </div>
     </section>
   </article>

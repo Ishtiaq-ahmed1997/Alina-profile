@@ -282,6 +282,11 @@ const graph = [
           ))}
         </div>
         <a class="btn-p ctx__btn" href={upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a>
+        <div class="ctx__mail">
+          <span class="s">Prefer email? Contact me directly</span>
+          <a href={`mailto:${person.email}?subject=Website%20project%20enquiry`}>{person.email}</a>
+          <button type="button" class="ctx__copy s" data-copy={person.email}>Copy</button>
+        </div>
         <div class="ctx__trust s"><span>★ 5.0 rating</span><span>100% Job Success</span><span>Top Rated</span></div>
       </div>
     </div>

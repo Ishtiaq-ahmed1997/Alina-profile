@@ -312,6 +312,13 @@ function preloader() {
 
 document.addEventListener('click', (e) => {
   if ((e.target as HTMLElement).closest('[data-top]')) goTo(0);
+  const copy = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+  if (copy) {
+    navigator.clipboard?.writeText(copy.dataset.copy!).then(() => {
+      copy.textContent = 'Copied';
+      setTimeout(() => (copy.textContent = 'Copy'), 1800);
+    });
+  }
 });
 
 /* ---------------- boot ---------------- */
