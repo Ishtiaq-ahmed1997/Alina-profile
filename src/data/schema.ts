@@ -35,6 +35,8 @@ export const businessNode = (services: Service[]) => ({
   description: entitySentence,
   url: abs('/'),
   founder: { '@id': PERSON_ID },
+  logo: abs('/brand/logo-mark-1024.png'),
+  image: abs('/brand/logo-light.png'),
   areaServed: 'Worldwide',
   knowsLanguage: 'en',
   sameAs: [person.upwork],

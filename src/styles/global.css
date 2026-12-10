@@ -709,3 +709,12 @@ body { font-size: 16.5px; }
   .cs__svc a { grid-template-columns: 1fr; gap: 4px; }
   .cs__rel { grid-template-columns: 1fr; }
 }
+
+/* ---------- logo ---------- */
+.hd__name { display: inline-flex !important; align-items: center; gap: 10px; color: var(--pri); }
+.hd__name span { color: var(--ink); font-weight: 700; font-stretch: 112%; letter-spacing: 0.04em; }
+.logo-mark { flex: none; display: block; }
+.hd__name:hover .logo-mark { transform: rotate(-6deg); }
+.logo-mark { transition: transform 0.5s var(--e); }
+.ft__logo { display: inline-flex; align-items: center; gap: 12px; color: #f4f0e6; margin-bottom: 34px; font-weight: 760; font-stretch: 125%; font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; }
+.ft__logo .logo-mark rect:last-child { fill: #e8846b; }

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import LogoMark from '../components/LogoMark.astro';
 import portrait from '../assets/alina.jpg';
 import { getImage } from 'astro:assets';
 import { projects } from '../data/projects';
@@ -86,7 +87,7 @@ const year = new Date().getFullYear();
     <div class="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="hd g s">
-      <a href="/" class="hd__name" data-scramble>Alina F.</a>
+      <a href="/" class="hd__name" aria-label="Alina F. home"><LogoMark size={26} /><span data-scramble>Alina F.</span></a>
       <span class="hd__role">Web designer for Wix, Shopify &amp; WordPress</span>
       <nav class="hd__nav" aria-label="Primary">
         <a href="/#work" data-scramble>Work</a>
@@ -113,6 +114,7 @@ const year = new Date().getFullYear();
     <footer class="ft">
       <div class="g ft__top">
         <div class="ft__intro">
+          <a href="/" class="ft__logo" aria-label="Alina F. home"><LogoMark size={44} /><span>Alina F.</span></a>
           <span class="s ft__label">Start a project</span>
           <p class="ft__lead">Got a Wix, Shopify or WordPress website that should be working harder? Send me the link.</p>
           <div class="ft__btns">
