@@ -747,3 +747,5 @@ body { font-size: 16.5px; }
 .svp__cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .svp__cta .btn-o { color: #fff; }
 .svp__cta .btn-o:hover { background: #fff; color: var(--pri); border-color: #fff; }
+/* header without role text: nav sits a little more to the left */
+@media (min-width: 901px) { .hd__nav { grid-column: 6 / 11; } }
