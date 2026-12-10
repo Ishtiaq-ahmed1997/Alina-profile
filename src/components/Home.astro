@@ -241,9 +241,25 @@ const schema = {
     <a class="ct__big" href={upwork} target="_blank" rel="noopener">
       <span class="fit wide" data-fit data-chars-fit>Hire me <span class="ar">→</span></span>
     </a>
-    <div class="g ct__row">
-      <p>Planning a Wix redesign, need a site fixed on Wix, WordPress or Shopify, or want a booking or payment page? Send your site link and what you need.</p>
-      <div class="ct__btn"><a class="btn-p btn-p--light" href={upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a></div>
+    <div class="g ctx">
+      <div class="ctx__left">
+        <p class="ctx__lead" data-up>Planning a Wix redesign, need a site fixed on Wix, WordPress or Shopify, or want a booking or payment page? Send your site link and what you need.</p>
+        <ul class="ctx__steps" data-up>
+          <li><b>Send the link</b><span>Your current site, or a reference you like, plus what you want changed.</span></li>
+          <li><b>Get a clear plan</b><span>What I would fix first, the timeline and a fixed price or hourly estimate.</span></li>
+          <li><b>Review before launch</b><span>Built in a draft so you check desktop and mobile before anything goes live.</span></li>
+        </ul>
+      </div>
+      <div class="ctx__card" data-up>
+        <span class="s ctx__label">What do you need help with?</span>
+        <div class="ctx__chips">
+          {['Wix redesign', 'Shopify store', 'WordPress fix', 'WooCommerce', 'Payment setup', 'Booking page', 'Wix SEO', 'Figma to website'].map((t) => (
+            <a href={upwork} target="_blank" rel="noopener">{t}</a>
+          ))}
+        </div>
+        <a class="btn-p ctx__btn" href={upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a>
+        <div class="ctx__trust s"><span>★ 5.0 rating</span><span>100% Job Success</span><span>Top Rated</span></div>
+      </div>
     </div>
   </section>
 
