@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Change `site` to the final domain before deploying (also update src/data/site.ts and public/robots.txt)
-const SITE = 'https://alina-portfolio.netlify.app';
+const SITE = 'https://alinafatima.netlify.app';
 
 export default defineConfig({
   site: SITE,

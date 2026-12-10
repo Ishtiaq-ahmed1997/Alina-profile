@@ -1,6 +1,6 @@
 // Single source of truth for identity facts used in copy, meta tags, JSON-LD and llms.txt.
 // Change SITE_URL here (and in astro.config.mjs + public/robots.txt) when the real domain is live.
-export const SITE_URL = 'https://alina-portfolio.netlify.app';
+export const SITE_URL = 'https://alinafatima.netlify.app';
 
 export const person = {
   name: 'Alina F.',
