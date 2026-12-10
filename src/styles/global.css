@@ -575,3 +575,14 @@ body { font-size: 16.5px; }
 .filters button { font-size: 15px; text-transform: none; letter-spacing: 0; border: 1px solid transparent; padding: 7px 14px 6px; }
 .filters button.on { border-color: var(--ink); }
 .filters button:hover { border-color: var(--line); }
+
+/* ---------- round 3: larger small text, no decorative dashes ---------- */
+.s { font-size: 15px; }
+.hd, .hd__role { font-size: 15px; }
+.proj__meta > :nth-child(2) { font-size: 15px; }
+.proj__meta .tag { font-size: 15px; padding: 5px 10px 4px; }
+.proj__meta > :nth-child(4) { font-size: 16px; }
+.ix .in, .ix .pl, .ix .lc, .ix .ar { font-size: 14.5px; }
+.svc__col li, .rvx__score li, .facts div, .ctx__trust { font-size: 14.5px; }
+.sh .sh__n { font-size: clamp(18px, 1.5vw, 24px); letter-spacing: 0.1em; gap: 0; margin-bottom: 16px; }
+.sh .sh__n::before, .sh .sh__n::after { content: none; display: none; }
