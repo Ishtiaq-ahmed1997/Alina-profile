@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { Image } from 'astro:assets';
+import { services, serviceBySlug, type Service } from '../../data/services';
+import { projects } from '../../data/projects';
+import { person } from '../../data/site';
+import { serviceNode, faqNode, breadcrumbNode, webPageNode, abs } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const work = projects.filter((p) => s.platforms.includes(p.platform)).slice(0, 4);
+const related = s.related.map(serviceBySlug);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path }];
+
+const graph = [
+  webPageNode({ path, name: s.title, description: s.description, about: { '@id': abs(`${path}#service`) } }),
+  serviceNode(s),
+  faqNode(s.faqs, abs(path)),
+  breadcrumbNode(crumbs),
+];
+---
+<Base title={s.title} description={s.description} graph={graph} image={work[0]?.cover} imageAlt={`${s.name} project example`}>
+  <article class="svp">
+    <header class="svp__hero g">
+      <div class="svp__crumbs"><Breadcrumbs items={crumbs} /></div>
+      <p class="s svp__kicker">Service</p>
+      <h1 class="svp__h1 wide" data-chars>{s.h1}</h1>
+      <p class="svp__lead" data-lines>{s.lead}</p>
+      <div class="svp__ctas">
+        <a class="btn-p" href={person.upwork} target="_blank" rel="noopener">Hire me on Upwork ↗</a>
+        <a class="btn-o" href="#work-examples">See examples ↓</a>
+      </div>
+      <dl class="svp__facts s">
+        <div><dt>Upwork</dt><dd>{person.badge}</dd></div>
+        <div><dt>Job success</dt><dd>{person.jobSuccess}</dd></div>
+        <div><dt>Rating</dt><dd>★ {person.rating}</dd></div>
+        <div><dt>Replies</dt><dd>Within a few hours</dd></div>
+      </dl>
+    </header>
+
+    <section class="svp__inc g" aria-labelledby="inc-h">
+      <h2 id="inc-h" class="s svp__label">What is included</h2>
+      <ul>{s.includes.map((x) => <li data-up>{x}</li>)}</ul>
+    </section>
+
+    {s.sections.map((sec) => (
+      <section class="svp__sec g">
+        <h2 class="svp__h2">{sec.h2}</h2>
+        <div class="svp__body">
+          {sec.p.map((t) => <p data-up>{t}</p>)}
+          {sec.list && <ul class="svp__list">{sec.list.map((li) => <li data-up>{li}</li>)}</ul>}
+        </div>
+      </section>
+    ))}
+
+    {work.length > 0 && (
+      <section class="svp__work" id="work-examples" aria-labelledby="ex-h">
+        <div class="g"><h2 id="ex-h" class="svp__h2 svp__h2--full">Related projects</h2></div>
+        <div class="g svp__grid">
+          {work.map((p) => (
+            <a class="svp__card" href={`/work/${p.slug}/`}>
+              <span class="svp__img" style={`background:${p.tone}`}>
+                <Image src={p.cover} alt={`${p.name} ${p.platform} website for ${p.industry.toLowerCase()}`} widths={[420, 760]} sizes="(max-width:900px) 100vw, 25vw" format="webp" loading="lazy" />
+              </span>
+              <span class="svp__name">{p.name}</span>
+              <span class="s muted">{p.industry} / {p.platform}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="svp__faq g" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="svp__h2">Frequently asked questions</h2>
+      <div class="faq">
+        {s.faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary><h3>{f.q}</h3><span class="faq__ic" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="svp__rel g" aria-labelledby="rel-h">
+      <h2 id="rel-h" class="svp__h2">Related services</h2>
+      <ul class="svp__rel-list">
+        {related.map((r) => (
+          <li><a href={`/services/${r.slug}/`}><b>{r.name}</b><span>{r.card}</span><span class="s">Learn more →</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="svp__cta">
+      <div class="g">
+        <p class="svp__cta-t wide">Start your {s.name} project</p>
+        <p class="svp__cta-p">Send your website link and what you need on Upwork. You will get a reply within a few hours and a clear plan before any work starts.</p>
+        <a class="btn-p btn-p--light" href={person.upwork} target="_blank" rel="noopener">Message me on Upwork ↗</a>
+      </div>
+    </section>
+  </article>
+</Base>

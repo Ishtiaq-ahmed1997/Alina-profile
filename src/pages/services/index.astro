@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { services } from '../../data/services';
+import { person } from '../../data/site';
+import { businessNode, serviceNode, breadcrumbNode, webPageNode, abs } from '../../data/schema';
+
+const path = '/services/';
+const title = 'Web Design Services: Wix, Shopify, WordPress | Alina F.';
+const description = 'Wix website design, Shopify store design, WordPress and WooCommerce development, payment gateway integration, third party integrations and Wix SEO.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
+const graph = [
+  webPageNode({ path, name: title, description, type: 'CollectionPage' }),
+  businessNode(services),
+  ...services.map(serviceNode),
+  breadcrumbNode(crumbs),
+  {
+    '@type': 'ItemList',
+    '@id': `${abs(path)}#list`,
+    itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/services/${s.slug}/`), name: s.name })),
+  },
+];
+---
+<Base title={title} description={description} graph={graph}>
+  <article class="svp">
+    <header class="svp__hero g">
+      <div class="svp__crumbs"><Breadcrumbs items={crumbs} /></div>
+      <p class="s svp__kicker">Services</p>
+      <h1 class="svp__h1 wide" data-chars>Web design and integration services</h1>
+      <p class="svp__lead" data-lines>
+        I design, redesign and fix Wix, Shopify and WordPress websites, then connect the payments, bookings and tools behind them.
+        Choose a service below to see what is included, related projects and answers to common questions.
+      </p>
+      <div class="svp__ctas">
+        <a class="btn-p" href={person.upwork} target="_blank" rel="noopener">Hire me on Upwork ↗</a>
+      </div>
+    </header>
+
+    <section class="g svh" aria-label="All services">
+      {services.map((s) => (
+        <a class="svh__item" href={`/services/${s.slug}/`} data-up>
+          <h2 class="svh__t wide">{s.name}</h2>
+          <p>{s.card}</p>
+          <ul class="s">{s.includes.slice(0, 4).map((x) => <li>{x}</li>)}</ul>
+          <span class="svh__more s">View service →</span>
+        </a>
+      ))}
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { services } from '../data/services';
+---
+<Base title="Page not found | Alina F." description="This page does not exist. Browse Wix, Shopify and WordPress projects and services by Alina F." noindex>
+  <section class="svp">
+    <div class="g svp__hero">
+      <p class="s svp__kicker">404</p>
+      <h1 class="svp__h1 wide">Page not found</h1>
+      <p class="svp__lead">The page you are looking for has moved or never existed. Try one of these instead.</p>
+      <div class="svp__ctas">
+        <a class="btn-p" href="/">Home</a>
+        <a class="btn-o" href="/#index">All projects</a>
+        {services.slice(0, 3).map((s) => <a class="btn-o" href={`/services/${s.slug}/`}>{s.name}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

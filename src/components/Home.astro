@@ -5,27 +5,12 @@ import portrait from '../assets/alina.jpg';
 import { projects, featured, platforms } from '../data/projects';
 
 
-const upwork = 'https://www.upwork.com/freelancers/~01134f35dbee35cf94';
-const variants = ['v0', 'v1', 'v2', 'v3', 'v4', 'v1', 'v2'];
+import { services, homeFaqs } from '../data/services';
+import { person, entitySentence } from '../data/site';
+import { businessNode, faqNode, webPageNode, abs, PERSON_ID } from '../data/schema';
 
-const services = [
-  {
-    t: 'Wix', d: 'New sites in Wix Editor or Wix Studio, redesigns, and fixes for sites that lose people on a phone or at the booking step.',
-    l: [['Design & redesign', 'Editor / Studio'], ['Mobile layout fixes', 'Forms, links'], ['Wix Bookings', 'Calendly'], ['Wix Stores', 'Checkout'], ['Wix SEO', 'Meta, alt text']],
-  },
-  {
-    t: 'Shopify', d: 'Store setup, theme customisation, product and collection pages, checkout settings and speed work.',
-    l: [['Store setup', 'Theme design'], ['Product pages', 'Collections'], ['Checkout settings', 'Markets'], ['Klaviyo email', 'Setup'], ['Store fixes', 'Speed']],
-  },
-  {
-    t: 'WordPress', d: 'Elementor design and redesign, custom theme and plugin work, WooCommerce stores and the fixes old sites need.',
-    l: [['Elementor builds', 'Custom theme'], ['WooCommerce', 'Store setup'], ['Payment gateways', 'Checkout'], ['On page SEO', 'Speed'], ['Maintenance', 'Ongoing']],
-  },
-  {
-    t: 'Integrations', d: 'The parts behind the page: taking payments, booking appointments and connecting the tools a business already uses.',
-    l: [['Stripe, SumUp', 'Payments'], ['Booking + payment', 'Calendly'], ['Email marketing', 'Klaviyo'], ['Analytics, pixels', 'GA4'], ['Figma to live site', 'UI/UX']],
-  },
-];
+const upwork = person.upwork;
+const variants = ['v0', 'v1', 'v2', 'v3', 'v4', 'v1', 'v2'];
 
 const tools = ['Stripe', 'SumUp', 'PayPal', 'Shopify Payments', 'WooCommerce', 'Calendly', 'Wix Bookings', 'Klaviyo', 'Mailchimp', 'Google Analytics', 'Search Console', 'Meta Pixel', 'WhatsApp', 'Trustpilot', 'Elementor', 'Figma'];
 
@@ -36,36 +21,36 @@ const reviews = [
   { q: 'Very quick and dependable.', who: 'Wix website fix', where: 'Wix' },
 ];
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person', name: 'Alina F.', jobTitle: 'Wix, Shopify & WordPress Website Designer', sameAs: [upwork],
-      knowsAbout: ['Wix', 'Wix Studio', 'Shopify', 'WordPress', 'WooCommerce', 'Elementor', 'Payment integration', 'Stripe', 'SEO', 'Figma'],
-    },
-    {
-      '@type': 'ProfessionalService', name: 'Alina F. Web Design & Development', areaServed: 'Worldwide', url: 'https://alina-portfolio.netlify.app/',
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '5' },
-    },
-  ],
-};
+const title = 'Wix Expert, Shopify & WordPress Designer | Alina F.';
+const description = 'Top Rated Wix designer and Shopify, WordPress developer for redesigns, booking and payment pages, Stripe, SumUp and third party integrations. 100% Job Success.';
+const graph = [
+  { ...webPageNode({ path: '/', name: title, description, type: 'ProfilePage' }), mainEntity: { '@id': PERSON_ID } },
+  businessNode(services),
+  faqNode(homeFaqs, abs('/')),
+  {
+    '@type': 'ItemList', '@id': abs('/#projects'), name: 'Website projects',
+    itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/work/${p.slug}/`), name: `${p.name} ${p.platform} website` })),
+  },
+];
 ---
 <Base
-  title="Alina F. | Wix, Shopify & WordPress Website Designer | Payments & Integrations"
-  description="Top Rated Wix, Shopify and WordPress designer. Website design, redesigns, booking and payment pages, Stripe, SumUp and third party integrations. 100% Job Success on Upwork."
-  schema={schema}
+  title={title}
+  description={description}
+  graph={graph}
+  ogType="profile"
+  imageAlt="Alina F., Wix, Shopify and WordPress website designer"
   showLoader
 >
   <!-- HERO -->
   <section class="hero">
-    <h1 class="hero__name"><span class="sr-only">Alina F., Wix, Shopify and WordPress website designer</span><span class="fit wide" data-fit data-fit-vh="26" data-intro aria-hidden="true">Alina <span class="c-blue">F.</span></span></h1>
+    <h1 class="hero__name"><span class="fit wide" data-fit data-fit-vh="22" data-intro>Alina <span class="c-blue">F.</span></span><span class="hero__role">Wix expert, Shopify &amp; WordPress designer for payment and third party integrations</span></h1>
     <div class="g hero__body">
       <figure class="hero__img" data-img>
-        <Image src={portrait} alt="Alina F., web designer" widths={[320, 640]} sizes="(max-width:900px) 50vw, 25vw" loading="eager" fetchpriority="high" format="webp" />
+        <Image src={portrait} alt="Alina F., Top Rated Wix, Shopify and WordPress website designer" widths={[320, 640]} sizes="(max-width:900px) 50vw, 25vw" loading="eager" fetchpriority="high" format="webp" />
       </figure>
       <div class="hero__intro">
         <p data-lines>
-          I design, redesign and fix websites on <b>Wix</b>, <b>Shopify</b> and <b>WordPress</b>, then connect the bookings, payments and tools behind them.
+          I design, redesign and fix websites on <b>Wix</b>, <b>Shopify</b> and <b>WordPress</b>, then connect the payment gateways, bookings and tools behind them.
           The goal is more bookings, sales and enquiries. Not just a site that looks good.
         </p>
         <div class="hero__btns" data-facts>
@@ -74,12 +59,31 @@ const schema = {
         </div>
       </div>
       <div class="facts s" data-facts>
-        <div><span>Status</span><span><i class="dot"></i>Available now</span></div>
         <div><span>Upwork</span><span>Top Rated</span></div>
         <div><span>Job success</span><span>100%</span></div>
         <div><span>Rating</span><span>★ 5.0</span></div>
         <div><span>Hours worked</span><span>316+</span></div>
         <div><span>Replies</span><span>Within a few hours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="g about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="sr-only">About Alina F.</h2>
+    <p class="about__t" data-lines>I am Alina F., a <b>Top Rated web designer on Upwork</b>. I design, redesign and fix <b>Wix, Shopify and WordPress</b> websites and integrate payment gateways, booking tools and third party apps, with a 100% Job Success score and a 5.0 client rating.</p>
+    <div class="about__cols">
+      <div data-up>
+        <h3>What I do best</h3>
+        <p>Wix and Wix Studio sites that work on a phone, Shopify stores that are easy to buy from, WordPress and WooCommerce builds, and the payment, booking and email tools that sit behind them.</p>
+      </div>
+      <div data-up>
+        <h3>How I work</h3>
+        <p>Hourly or fixed price with the scope agreed first. Everything is built in a draft so you can review desktop and mobile. Fixed price projects include two revision rounds, and you keep ownership of your site and domain.</p>
+      </div>
+      <div data-up>
+        <h3>Certifications</h3>
+        <ul>{person.certifications.map((c) => <li>{c}</li>)}<li>{person.education}</li></ul>
       </div>
     </div>
   </section>
@@ -96,7 +100,7 @@ const schema = {
     {featured.map((p, i) => (
       <article class={`proj ${variants[i]}`}>
         <div class="g proj__meta s">
-          <a href={`/work/${p.slug}/`}><span class="u">{p.name}</span></a>
+          <h3><a href={`/work/${p.slug}/`}><span class="u">{p.name}</span></a></h3>
           <span>{p.industry}</span>
           <span class="tag">{p.platform}</span>
           <a href={`/work/${p.slug}/`}><span class="u">Case study →</span></a>
@@ -162,10 +166,11 @@ const schema = {
     <div class="g svc">
       {services.map((s, i) => (
         <div class="svc__col" data-svc>
-          <i class={`svc__mark m${i}`}></i>
-          <h3 class="wide">{s.t}</h3>
-          <p>{s.d}</p>
-          <ul class="s">{s.l.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}</ul>
+          <i class={`svc__mark m${i % 4}`}></i>
+          <h3 class="wide"><a href={`/services/${s.slug}/`}>{s.name}</a></h3>
+          <p>{s.card}</p>
+          <ul class="s">{s.includes.slice(0, 5).map((x) => <li><span>{x}</span></li>)}</ul>
+          <a class="svc__more s" href={`/services/${s.slug}/`}>{s.name} details →</a>
         </div>
       ))}
     </div>
@@ -230,6 +235,25 @@ const schema = {
           <figcaption><span class="s">{r.who}</span><span class="s muted">{r.where} client</span></figcaption>
         </figure>
       ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="g sh">
+      <span class="s sh__n">FAQ</span>
+      <h2 class="sh__t wide" id="faq-h" data-chars>Questions</h2>
+      <p class="s sh__a muted">Quick answers about working together on Wix, Shopify and WordPress projects.</p>
+    </div>
+    <div class="g home-faq">
+      <div class="faq">
+        {homeFaqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary><h3>{f.q}</h3><span class="faq__ic" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
