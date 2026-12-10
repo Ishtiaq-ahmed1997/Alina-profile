@@ -199,12 +199,35 @@ const schema = {
       <h2 class="sh__t wide" id="rv-h" data-chars>Clients said</h2>
       <p class="s sh__a muted">From completed Upwork contracts, with a 5.0 average across every review.</p>
     </div>
-    <div class="g rv">
-      {reviews.map((r) => (
-        <figure data-up>
-          <span class="stars s">★★★★★</span>
+    <div class="rule sh-rule" data-rule></div>
+    <div class="g rvx">
+      <figure class="rvx__lead" data-up>
+        <span class="rvx__mark" aria-hidden="true">“</span>
+        <blockquote>{reviews[0].q}</blockquote>
+        <figcaption>
+          <span class="stars">★★★★★</span>
+          <span class="s">{reviews[0].who}</span>
+          <span class="s muted">{reviews[0].where} client, Upwork</span>
+        </figcaption>
+      </figure>
+      <aside class="rvx__score" data-up>
+        <span class="s">Upwork rating</span>
+        <b class="rvx__num">5.0</b>
+        <span class="stars">★★★★★</span>
+        <ul class="s">
+          <li><span>Job success</span><span>100%</span></li>
+          <li><span>Badge</span><span>Top Rated</span></li>
+          <li><span>Hours worked</span><span>316+</span></li>
+        </ul>
+        <a class="btn-p" href={upwork} target="_blank" rel="noopener">Read reviews on Upwork ↗</a>
+      </aside>
+    </div>
+    <div class="g rvx__cards">
+      {reviews.slice(1).map((r) => (
+        <figure class="rvx__card" data-up>
+          <span class="stars">★★★★★</span>
           <blockquote>“{r.q}”</blockquote>
-          <figcaption class="s muted"><span>{r.who}</span><span>{r.where}</span></figcaption>
+          <figcaption><span class="s">{r.who}</span><span class="s muted">{r.where} client</span></figcaption>
         </figure>
       ))}
     </div>

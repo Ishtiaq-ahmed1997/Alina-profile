@@ -500,3 +500,30 @@ html[data-theme='4'] .themes a.on { background: var(--hl); }
   .hero__btns { margin-top: clamp(14px, 2.4vh, 26px); }
   .facts div { padding: clamp(4px, 0.8vh, 7px) 0; }
 }
+
+/* ---------- reviews (v2) ---------- */
+.rvx { padding-top: clamp(28px, 4vw, 56px); row-gap: 32px; align-items: stretch; }
+.rvx figure, .rvx aside, .rvx__cards figure { min-width: 0; }
+.rvx__lead { grid-column: 1 / 9; position: relative; padding-top: 10px; }
+.rvx__mark { display: block; font-size: clamp(120px, 14vw, 220px); line-height: 0.6; height: 0.45em; color: var(--pri); font-weight: 760; font-stretch: 125%; }
+.rvx__lead blockquote { font-size: clamp(30px, 3.6vw, 60px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 520; font-stretch: 105%; max-width: 20ch; }
+.rvx__lead figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 28px; }
+.rvx .stars, .rvx__cards .stars { color: var(--a2); letter-spacing: 3px; font-size: 15px; }
+.rvx__score { grid-column: 10 / 13; background: var(--paper); padding: 22px; display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.rvx__num { font-size: clamp(72px, 7vw, 120px); line-height: 0.8; font-stretch: 125%; font-weight: 760; color: var(--pri); letter-spacing: -0.03em; margin-top: 6px; }
+.rvx__score ul { margin: 8px 0 10px; }
+.rvx__score li { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 8px 0 7px; }
+.rvx__score li span:last-child { font-weight: 650; }
+.rvx__score .btn-p { justify-content: center; }
+.rvx__cards { padding-top: clamp(40px, 6vw, 80px); row-gap: var(--gap); }
+.rvx__card { grid-column: span 4; background: var(--paper); padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.5s var(--e), box-shadow 0.5s var(--e); border-top: 3px solid var(--pri); }
+.rvx__card:nth-child(2) { border-top-color: var(--a3); }
+.rvx__card:nth-child(3) { border-top-color: var(--a2); }
+.rvx__card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08); }
+.rvx__card blockquote { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.25; letter-spacing: -0.01em; font-weight: 480; flex: 1; }
+.rvx__card figcaption { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 1000px) {
+  .rvx__lead { grid-column: 1 / 13; }
+  .rvx__score { grid-column: 1 / 13; }
+  .rvx__card { grid-column: span 12; }
+}
