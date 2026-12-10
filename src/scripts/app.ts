@@ -179,14 +179,9 @@ function scrollFx() {
     const img = $('img', el);
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%' } });
     tl.to(el, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: EIO });
-    if (img) tl.fromTo(img, { scale: 1.45 }, { scale: 1.12, duration: 1.8, ease: E }, 0);
+    if (img) tl.fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.6, ease: E, clearProps: 'transform' }, 0);
   });
-  $$('img[data-par]').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -5 }, {
-      yPercent: 5, ease: 'none',
-      scrollTrigger: { trigger: img.closest('[data-img]') || img, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-  });
+  // no parallax on screenshots: they must always show in full, never cropped
 
   // services
   $$('[data-svc]').forEach((col, i) => {

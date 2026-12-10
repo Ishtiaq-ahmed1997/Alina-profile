@@ -718,3 +718,18 @@ body { font-size: 16.5px; }
 .logo-mark { transition: transform 0.5s var(--e); }
 .ft__logo { display: inline-flex; align-items: center; gap: 12px; color: #f4f0e6; margin-bottom: 34px; font-weight: 760; font-stretch: 125%; font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; }
 .ft__logo .logo-mark rect:last-child { fill: #e8846b; }
+
+/* ---------- screenshots always show in full (source images are 16:10) ---------- */
+.proj__media, .v0 .proj__media, .v1 .proj__media, .v2 .proj__media, .v3 .proj__media, .v4 .proj__media,
+.cs__cover, .cs__detail figure, .svp__img, .cs__rel-img, .thumb, .loader__box { aspect-ratio: 16 / 10 !important; }
+.proj__media img, .cs__cover img, .cs__detail img, .svp__img img, .cs__rel-img img, .thumb img {
+  position: static; inset: auto; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: center top;
+}
+.thumb img { position: absolute; inset: 0; }
+.proj__media picture, .cs__cover picture { display: block; width: 100%; height: 100%; }
+.svp__card:hover img, .cs__rel a:hover img { transform: none; }
+.svp__card, .cs__rel a { transition: transform 0.5s var(--e); }
+.svp__card:hover, .cs__rel a:hover { transform: translateY(-4px); }
+/* v0 was full width: keep it a little narrower so the full image fits on screen */
+.v0 .proj__media { grid-column: 2 / 12; }
+@media (max-width: 900px) { .v0 .proj__media { grid-column: 1 / 13; } }
