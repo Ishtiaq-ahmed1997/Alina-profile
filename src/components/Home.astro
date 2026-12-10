@@ -4,8 +4,6 @@ import { Image, Picture } from 'astro:assets';
 import portrait from '../assets/alina.jpg';
 import { projects, featured, platforms } from '../data/projects';
 
-interface Props { theme?: '1' | '2' | '3' | '4'; noindex?: boolean }
-const { theme, noindex = false } = Astro.props;
 
 const upwork = 'https://www.upwork.com/freelancers/~01134f35dbee35cf94';
 const variants = ['v0', 'v1', 'v2', 'v3', 'v4', 'v1', 'v2'];
@@ -57,8 +55,6 @@ const schema = {
   description="Top Rated Wix, Shopify and WordPress designer. Website design, redesigns, booking and payment pages, Stripe, SumUp and third party integrations. 100% Job Success on Upwork."
   schema={schema}
   showLoader
-  theme={theme}
-  noindex={noindex}
 >
   <!-- HERO -->
   <section class="hero">
@@ -138,8 +134,8 @@ const schema = {
       </div>
     </div>
     <ul class="ix">
-      {projects.map((p) => (
-        <li data-p={p.platform}>
+      {projects.map((p, i) => (
+        <li data-p={p.platform} data-i={i}>
           <a href={`/work/${p.slug}/`}>
             <span class="nm"><i class="sw" style={`background:${p.tone}`}></i>{p.name}</span>
             <span class="in s">{p.industry}</span>
@@ -150,6 +146,9 @@ const schema = {
         </li>
       ))}
     </ul>
+    <div class="thumb" aria-hidden="true">
+      {projects.map((p, i) => <Image src={p.cover} alt="" widths={[420, 760]} sizes="24vw" format="webp" loading="lazy" data-i={i} />)}
+    </div>
   </section>
 
   <!-- SERVICES -->
@@ -225,13 +224,4 @@ const schema = {
     </div>
   </section>
 
-  {noindex && (
-    <nav class="themes s" aria-label="Colour themes">
-      <span>Colour</span>
-      <a href="/v1/" class={theme === '1' ? 'on' : ''}>1</a>
-      <a href="/v2/" class={theme === '2' ? 'on' : ''}>2</a>
-      <a href="/v3/" class={theme === '3' ? 'on' : ''}>3</a>
-      <a href="/v4/" class={theme === '4' ? 'on' : ''}>4</a>
-    </nav>
-  )}
 </Base>

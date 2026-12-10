@@ -143,8 +143,7 @@ function scrollFx() {
     start: 0, end: 'max',
     onUpdate: (self) => {
       gsap.set('.progress', { scaleX: self.progress });
-      const hide = self.direction === 1 && self.scroll() > 300;
-      gsap.to(hd, { yPercent: hide ? -110 : 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+      hd.classList.toggle('is-scrolled', self.scroll() > 40);
     },
   });
 
@@ -229,7 +228,10 @@ function scrollFx() {
 
   // footer wordmark stretch
   const mk = $('[data-mark]');
-  if (mk) gsap.fromTo(mk, { fontStretch: '62%' }, { fontStretch: '125%', ease: 'none', onUpdate: fit, scrollTrigger: { trigger: '.ft__mark', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  if (mk) {
+    const sm = SplitText.create(mk, { type: 'chars', charsClass: 'ch' });
+    gsap.from(sm.chars, { yPercent: 100, duration: 1.3, ease: E, stagger: 0.05, scrollTrigger: { trigger: '.ft__mark', start: 'top 95%' } });
+  }
   gsap.from('.ft__top > *', { opacity: 0, y: 30, duration: 1.1, ease: E, stagger: 0.08, scrollTrigger: { trigger: '.ft', start: 'top 80%' } });
 
   // next project title stretch
@@ -256,6 +258,36 @@ function index() {
     });
   });
 
+
+  // hover preview: image follows the cursor only over project rows
+  const thumb = $('.thumb');
+  if (!thumb || !fine || reduced) return;
+  const imgs = $$<HTMLImageElement>('img', thumb);
+  imgs.forEach((im) => { im.loading = 'eager'; });
+  gsap.set(thumb, { xPercent: -50, yPercent: -50, scale: 0.6, autoAlpha: 0 });
+  const tx = gsap.quickTo(thumb, 'x', { duration: 0.55, ease: 'power3' });
+  const ty = gsap.quickTo(thumb, 'y', { duration: 0.55, ease: 'power3' });
+  let px = 0, py = 0;
+  let current: string | null = null;
+  const show = (i: string) => {
+    if (current !== i) imgs.forEach((im) => im.classList.toggle('on', im.dataset.i === i));
+    current = i;
+    gsap.to(thumb, { autoAlpha: 1, scale: 1, duration: 0.45, ease: E, overwrite: 'auto' });
+  };
+  const hide = () => {
+    if (current === null) return;
+    current = null;
+    gsap.to(thumb, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+  };
+  const check = () => {
+    const el = document.elementFromPoint(px, py) as HTMLElement | null;
+    const li = el?.closest<HTMLElement>('.ix li');
+    if (li && !li.classList.contains('hide')) show(li.dataset.i!); else hide();
+  };
+  addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; tx(px + 150); ty(py); check(); });
+  lenis?.on('scroll', check);
+  addEventListener('scroll', check, { passive: true });
+  document.addEventListener('pointerleave', hide);
 }
 
 /* ---------------- preloader ---------------- */

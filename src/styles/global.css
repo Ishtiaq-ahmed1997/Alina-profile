@@ -406,7 +406,8 @@ body { background: var(--paper); color: var(--ink); transition: background 0.4s;
 .tint .ix a { border-top-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 @media (max-width: 900px) { .ix .nm { grid-column: 1 / 9; } .ix .pl { grid-column: 9 / 13; text-align: right; display: block; } .ix .in, .ix .lc, .ix .ar { display: none; } }
 .filters button { padding: 4px 0; }
-.thumb { display: none !important; }
+.thumb { width: clamp(240px, 24vw, 400px); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22); transform: none; }
+@media (hover: none), (pointer: coarse) { .thumb { display: none; } }
 
 /* tints */
 .tint--a { background: var(--t1); }
@@ -460,7 +461,9 @@ body { background: var(--paper); color: var(--ink); transition: background 0.4s;
 .ft__col > span:not(.ft__label) { color: color-mix(in srgb, #fff 78%, transparent); }
 .ft__stat b { font-weight: 700; color: #fff; margin-right: 6px; font-stretch: 112%; }
 .ft__mark { padding-inline: var(--pad); margin-top: clamp(60px, 9vw, 140px); }
-.ft__mark .fit { line-height: 0.78; color: color-mix(in srgb, var(--pri) 55%, var(--deep)); }
+.ft__mark { overflow: hidden; padding-bottom: 6px; }
+.ft__mark .fit { line-height: 0.86; color: var(--t1); font-stretch: 125%; }
+.ft__mark .fit .ch { display: inline-block; }
 html[data-theme='4'] .ft__mark .fit { color: color-mix(in srgb, var(--hl) 70%, var(--deep)); }
 .ft__bot { border-top: 1px solid rgba(255, 255, 255, 0.16); margin: 22px var(--pad) 0; padding: 14px 0 18px; padding-inline: 0; align-items: center; }
 .ft__copy { grid-column: 1 / 6; }
@@ -481,3 +484,7 @@ html[data-theme='4'] .ft__mark .fit { color: color-mix(in srgb, var(--hl) 70%, v
 .themes a:hover { background: rgba(255, 255, 255, 0.15); }
 .themes a.on { background: var(--pri); color: #fff; }
 html[data-theme='4'] .themes a.on { background: var(--hl); }
+
+/* header always visible; subtle shadow once scrolled */
+.hd { transform: none !important; transition: box-shadow 0.3s, background 0.3s; }
+.hd.is-scrolled { background: color-mix(in srgb, var(--paper) 94%, transparent); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); }

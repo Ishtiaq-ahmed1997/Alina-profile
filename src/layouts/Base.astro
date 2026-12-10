@@ -10,11 +10,9 @@ interface Props {
   image?: ImageMetadata;
   schema?: Record<string, unknown>;
   showLoader?: boolean;
-  theme?: '1' | '2' | '3' | '4';
-  noindex?: boolean;
 }
-const { title, description, image, schema, showLoader = false, theme, noindex = false } = Astro.props;
-const canonical = new URL(noindex ? '/' : Astro.url.pathname, Astro.site);
+const { title, description, image, schema, showLoader = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: image ?? portrait, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 const upwork = 'https://www.upwork.com/freelancers/~01134f35dbee35cf94';
@@ -22,15 +20,15 @@ const loaderImgs = showLoader ? await Promise.all(projects.slice(0, 12).map((p) 
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en" data-theme={theme ?? '1'}>
+<html lang="en" data-theme="2">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1f5c45" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,12 +39,10 @@ const year = new Date().getFullYear();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <script is:inline define:vars={{ pageTheme: theme ?? null }}>
+    <script is:inline>
       var h = document.documentElement;
       h.classList.add('js');
       try {
-        if (pageTheme) sessionStorage.setItem('theme', pageTheme);
-        h.dataset.theme = pageTheme || sessionStorage.getItem('theme') || '1';
         if (sessionStorage.getItem('seen')) h.classList.add('loaded');
         if (sessionStorage.getItem('pt')) h.classList.add('is-entering');
       } catch (e) {}
